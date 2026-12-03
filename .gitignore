@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+cookies.json
+cookies.txt
+credentials.json
+storage_state.json
+
+# Local development
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Source snapshots
+data/metadata/source/*
+
+# Generated metadata
+data/metadata/*.csv
+
+# Research datasets
+data/raw/*
+data/processed/*
+data/annotated/*
+data/splits/*
+data/features/*
+
+# Generated results and logs
+results/*
+logs/*
+
+# Trained models
+models/*
+
+# Keep directory placeholders
+!.gitkeep
+
+# Operating system
+.DS_Store
+Thumbs.db
