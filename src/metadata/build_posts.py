@@ -206,9 +206,10 @@ def parse_post_date(value):
 
 
 def select_diverse_posts(group):
+    # Ưu tiên bài nằm trong window (in_window=True) trước bài outside_window (in_window=False).
     group = group.sort_values(
-        ["local_date", "has_numeric_post_id", "post_id", "candidate_id"],
-        ascending=[True, False, True, True],
+        ["in_window", "local_date", "has_numeric_post_id", "post_id", "candidate_id"],
+        ascending=[False, True, False, True, True],
     ).copy()
 
     group["author_key"] = (
@@ -223,13 +224,14 @@ def select_diverse_posts(group):
 
     selected = group.sort_values(
         [
+            "in_window",
             "source_round",
             "local_date",
             "has_numeric_post_id",
             "post_id",
             "candidate_id",
         ],
-        ascending=[True, True, False, True, True],
+        ascending=[False, True, True, False, True, True],
     )
 
     return selected
@@ -303,9 +305,11 @@ def main():
     for _, row in candidates.iterrows():
         event = event_map.get(row["event_id"])
         reasons = []
+        in_window = True
 
         if event is None:
             reasons.append("unknown_event")
+            in_window = False
         else:
             ver_status = clean(event.get("verification_status", "")).lower()
             if ver_status != "verified":
@@ -351,10 +355,9 @@ def main():
 
         if local_date is None:
             reasons.append("invalid_or_missing_posted_at")
-
+            in_window = False
         elif event is not None and start and end:
-            if not start <= local_date <= end:
-                reasons.append("outside_window")
+            in_window = bool(start <= local_date <= end)
 
         if reasons:
             add_audit(
@@ -369,6 +372,7 @@ def main():
         record["post_url"] = url
         record["posted_at"] = timestamp
         record["local_date"] = local_date
+        record["in_window"] = in_window
         record["has_numeric_post_id"] = is_numeric_post_id(row["post_id"])
 
         eligible.append(record)

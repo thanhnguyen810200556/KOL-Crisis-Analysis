@@ -49,3 +49,23 @@ models/*
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Playwright browser session
+.browser_profile/
+playwright/.auth/
+
+# Raw collected data
+data/raw/
+
+# Collection logs
+logs/
+
+# Environment variables
+.env
+
+# Credentials
+auth/
+
+#backup files
+*.bak
+backups/*
